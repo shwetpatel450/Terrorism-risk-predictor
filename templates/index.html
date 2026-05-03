@@ -1,0 +1,118 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Terrorism Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <div class="bg-shape bg-1"></div>
+    <div class="bg-shape bg-2"></div>
+    <main class="container">
+      <section class="hero">
+        <h1>Global Terrorism Intelligence Dashboard</h1>
+        <p>High-impact visual analytics with model-based fatality prediction.</p>
+      </section>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="panel controls-panel">
+        <div class="control-head">
+          <h2>Interactive Filters</h2>
+          <button id="clearFilters" class="ghost" type="button">Clear Filters</button>
+        </div>
+        <div class="filters-grid">
+          <div>
+            <label>Year Start</label>
+            <input type="range" id="yearStart" />
+            <div id="yearStartVal" class="small"></div>
+          </div>
+          <div>
+            <label>Year End</label>
+            <input type="range" id="yearEnd" />
+            <div id="yearEndVal" class="small"></div>
+          </div>
+          <div>
+            <label>Map Mode</label>
+            <select id="mapMode">
+              <option value="points">Points</option>
+              <option value="density">Density Look</option>
+            </select>
+          </div>
+          <div>
+            <label>Map Color By</label>
+            <select id="mapColorBy">
+              <option value="nkill">Fatalities</option>
+              <option value="iyear">Year</option>
+              <option value="attacktype">Attack Type</option>
+            </select>
+          </div>
+        </div>
+        <div id="activeFilters" class="chips"></div>
+      </section>
+
+      <section class="layout">
+        <div class="panel predictor">
+          <h2>Prediction Console</h2>
+          <p class="muted">Estimate expected fatalities from incident attributes.</p>
+
+          <form id="predictFormA" class="scenario">
+            <div class="field-grid">
+              <label>Year <input type="number" id="a_iyear" required /></label>
+              <label>Month <input type="number" id="a_imonth" min="1" max="12" required /></label>
+              <label>Region <select id="a_region_txt" required></select></label>
+              <label>Country <select id="a_country_txt" required></select></label>
+              <label>Attack Type <select id="a_attacktype1_txt" required></select></label>
+              <label>Weapon Type <select id="a_weaptype1_txt" required></select></label>
+              <label>Target Type <select id="a_targtype1_txt" required></select></label>
+            </div>
+          </form>
+
+          <div class="btn-row">
+            <button id="runA" type="button">Run Prediction</button>
+          </div>
+
+          <div id="predictionResult" class="prediction">Prediction not run yet.</div>
+        </div>
+
+        <div class="panel">
+          <h2>Attacks Over Time</h2>
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+
+      <section class="layout two">
+        <div class="panel">
+          <h2>Top Countries (click bar to filter)</h2>
+          <canvas id="countriesChart"></canvas>
+        </div>
+        <div class="panel">
+          <h2>Attack Type Mix (click slice to filter)</h2>
+          <canvas id="typesChart"></canvas>
+          <div id="typesLegend" class="legend-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Global Incident Map</h2>
+        <div id="mapChart"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Fatalities Trend</h2>
+        <p class="muted">Total reported deaths (`nkill`) by year.</p>
+        <canvas id="fatalitiesChart"></canvas>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
